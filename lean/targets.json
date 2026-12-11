@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-084320-C8ED-ChouikhaCyclicPolygonPseudoAreaUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be an integer with $n\\ge 3$. For a cyclic convex polygon $\\Pi_n$ with side lengths $a_1,\\ldots,a_n$, write $A_n$ for its ordinary area and $L_n=\\sum_{i=1}^{n}a_i$ for its perimeter. Define its pseudo-area and the corresponding ratio by\n$$\nP_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^{n}\\left(1-\\frac{2a_i}{L_n}\\right)},\n\\qquad\n\\phi_n=\\frac{A_n}{P_n}.\n$$\n\nCan the side-length hypotheses in Chouikha's upper-bound theorems be removed? Specifically, does every such polygon satisfy\n$$\n\\phi_n\\le 1,\n\\qquad\n\\phi_n=1 \\ \\Longleftrightarrow\\ n=3\\text{ or }n=4?\n$$",
+          "title": "Area versus pseudo-area of cyclic convex polygons",
+          "value": "The question asks whether a formula involving only the sides bounds the area of every cyclic convex polygon, and fixes the proposed equality cases as triangles and cyclic quadrilaterals."
+        },
+        "zh": {
+          "statement": "设 $n$ 为满足 $n\\ge 3$ 的整数。给定边长为 $a_1,\\ldots,a_n$ 的共圆凸多边形 $\\Pi_n$，记其通常面积为 $A_n$，周长为 $L_n=\\sum_{i=1}^{n}a_i$。定义伪面积及相应比值\n$$\nP_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^{n}\\left(1-\\frac{2a_i}{L_n}\\right)},\n\\qquad\n\\phi_n=\\frac{A_n}{P_n}.\n$$\n\nChouikha 的上界定理能否去掉边长限制？具体而言，每个这样的多边形是否都满足\n$$\n\\phi_n\\le 1,\n\\qquad\n\\phi_n=1 \\ \\Longleftrightarrow\\ n=3\\text{ 或 }n=4?\n$$",
+          "title": "共圆凸多边形的面积与伪面积之比",
+          "value": "本题考察仅依赖边长的伪面积能否上界每个共圆凸多边形的面积，并保留原上界定理的等号情形，即三角形和共圆四边形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abd Raouf Chouikha"
+        ],
+        "locator": "Section Five, first remark, printed page fifteen. The side-length theorems being extended are Theorem Three dot Two on pages six and seven and Theorem Three dot Three on page nine. The first remark prints Three dot One for Three dot Two. The definitions are in Section One, pages one and two, including Equation One for the pseudo-area.",
+        "path": "README.md",
+        "prior_credit": "Paul Lévy posed the earlier two-sided problem for cyclic polygons, as credited by Chouikha in the introduction. Chouikha isolates the upper bound in the first remark of Section Five and asks whether the side-length assumptions in the preceding upper-bound theorems can be removed. The equality clause is carried over from those theorems. The triangle and cyclic quadrilateral equalities are the classical Heron and Brahmagupta formulas.",
+        "revision": "ccbce2bed2309eb101d014f30d5c60e528c85116",
+        "sha256": "50516e87c21aac4ef8600280c01066f2d29b823b8e745297d90daa40564f623b"
+      },
+      "state": "preparing",
+      "target_digest": "154906d01a4c34bfb5eb554a93c70d4cfaceded174160afb14aa9e5b8d073a20"
+    }
+  }
 }
