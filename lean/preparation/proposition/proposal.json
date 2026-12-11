@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be an integer with $n\\ge 3$.",
+      "id": "polygon-quantification",
+      "lean_fragment": "∀ (n : ℕ), 3 ≤ n → ∀ (v : Fin n → ℝ × ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices are distinct points in the Euclidean plane, listed in boundary order in either orientation. They lie on a common circle of positive radius and form a convex polygon.",
+      "id": "convex-boundary",
+      "lean_fragment": "let det (p q : ℝ × ℝ) : ℝ := p.1 * q.2 - p.2 * q.1\n    let edgeDet (i j : Fin n) : ℝ :=\n      det ((v (next i)).1 - (v i).1, (v (next i)).2 - (v i).2)\n          ((v j).1 - (v i).1, (v j).2 - (v i).2)\n    let convexBoundary : Prop :=\n      Function.Injective v ∧\n        ((∀ i j : Fin n, j ≠ i → j ≠ next i → 0 < edgeDet i j) ∨\n         (∀ i j : Fin n, j ≠ i → j ≠ next i → edgeDet i j < 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "They lie on a common circle of positive radius",
+      "id": "common-circle",
+      "lean_fragment": "let cyclic : Prop :=\n      ∃ (center : ℝ × ℝ) (radius : ℝ),\n        0 < radius ∧ ∀ i : Fin n, euclideanDistance (v i) center = radius",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $A_n$ for its ordinary area and $L_n=\\sum_{i=1}^{n}a_i$ for its perimeter.",
+      "id": "side-perimeter-area",
+      "lean_fragment": "let side (i : Fin n) : ℝ := euclideanDistance (v i) (v (next i))\n    let perimeter : ℝ := Finset.univ.sum (fun i : Fin n => side i)\n    let area : ℝ := |Finset.univ.sum (fun i : Fin n => det (v i) (v (next i)))| / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^{n}\\left(1-\\frac{2a_i}{L_n}\\right)},\n\\qquad\n\\phi_n=\\frac{A_n}{P_n}.\n$$",
+      "id": "pseudo-area-ratio",
+      "lean_fragment": "let pseudoArea : ℝ :=\n      (perimeter^2 / 4) * Real.sqrt\n        (Finset.univ.prod (fun i : Fin n => 1 - 2 * side i / perimeter))\n    let ratio : ℝ := area / pseudoArea",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can the side-length hypotheses in Chouikha's upper-bound theorems be removed? Specifically, does every such polygon satisfy\n$$\n\\phi_n\\le 1,\n\\qquad\n\\phi_n=1 \\ \\Longleftrightarrow\\ n=3\\text{ or }n=4?\n$$",
+      "id": "unrestricted-bound-and-equality",
+      "lean_fragment": "convexBoundary → cyclic → (ratio ≤ 1 ∧ (ratio = 1 ↔ (n = 3 ∨ n = 4)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ccbce2bed2309eb101d014f30d5c60e528c85116",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the boundary order and common circle explicit. It asks for the upper bound over all admissible side lengths and gives the proposed equality cases as triangles and cyclic quadrilaterals.",
+      "credit": "Abd Raouf Chouikha asks in the first remark of Section Five whether the side-length restrictions can be removed. He credits Paul Lévy with an earlier two-sided question and with defining the quotient. The equality cases for triangles and cyclic quadrilaterals are classical consequences of the formulas of Heron and Brahmagupta.",
+      "motivation": "The pseudo-area is computable from the side lengths alone. The question asks whether it bounds the ordinary area of every convex polygon inscribed in a circle.",
+      "statement": "Let $n$ be an integer with $n\\ge 3$. For a cyclic convex polygon $\\Pi_n$ with side lengths $a_1,\\ldots,a_n$, write $A_n$ for its ordinary area and $L_n=\\sum_{i=1}^{n}a_i$ for its perimeter. Define its pseudo-area and the corresponding ratio by\n$$\nP_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^{n}\\left(1-\\frac{2a_i}{L_n}\\right)},\n\\qquad\n\\phi_n=\\frac{A_n}{P_n}.\n$$\n\nCan the side-length hypotheses in Chouikha's upper-bound theorems be removed? Specifically, does every such polygon satisfy\n$$\n\\phi_n\\le 1,\n\\qquad\n\\phi_n=1 \\ \\Longleftrightarrow\\ n=3\\text{ or }n=4?\n$$",
+      "title": "Area versus pseudo-area of cyclic convex polygons"
+    },
+    "zh": {
+      "contribution": "形式化明确了顶点的边界顺序和共圆条件，考察上界能否涵盖这类多边形可取的全部边长，并保留三角形和共圆四边形的等号情形。",
+      "credit": "阿卜杜勒·拉乌夫·舒伊哈在第五节第一条询问能否撤去边长限制。论文把较早的双边问题和比值定义归功于保罗·莱维。三角形与共圆四边形的等号分别来自海伦公式和婆罗摩笈多公式。",
+      "motivation": "伪面积只用各边的长度就能算出。本题问它能否上界所有内接于同一圆的凸多边形的通常面积。",
+      "statement": "设 $n$ 为满足 $n\\ge 3$ 的整数。给定边长为 $a_1,\\ldots,a_n$ 的共圆凸多边形 $\\Pi_n$，记其通常面积为 $A_n$，周长为 $L_n=\\sum_{i=1}^{n}a_i$。定义伪面积及相应比值\n$$\nP_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^{n}\\left(1-\\frac{2a_i}{L_n}\\right)},\n\\qquad\n\\phi_n=\\frac{A_n}{P_n}.\n$$\n\nChouikha 的上界定理能否去掉边长限制？具体而言，每个这样的多边形是否都满足\n$$\n\\phi_n\\le 1,\n\\qquad\n\\phi_n=1 \\ \\Longleftrightarrow\\ n=3\\text{ 或 }n=4?\n$$",
+      "title": "共圆凸多边形的面积与伪面积之比"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-084320-C8ED-ChouikhaCyclicPolygonPseudoAreaUpperBound",
+  "review_scope": {
+    "boundary_cases": "Distinct vertices on a positive-radius circle rule out any three collinear vertices. Triangles and cyclic quadrilaterals are included with equality requested. Larger counts fall under the strict side of the claimed bound.",
+    "correspondence": {
+      "conclusion": "The area-to-pseudo-area quotient is at most one, and it equals one exactly for triangles and cyclic quadrilaterals.",
+      "correspondence": "Integer counts starting at three agree with the guarded natural counts. The strict edge-side criterion is equivalent to convex boundary order for distinct vertices on a circle. The closing edge is included, and the finite sums and product enumerate all sides once.",
+      "definitions": "Section One gives the common circle and convex polygon domain. The target uses cyclic Euclidean side distances, summed perimeter, unsigned shoelace area, the pseudo-area in Equation One and the quotient directly below it.",
+      "hypotheses": "The vertices are distinct and traverse the convex boundary in either orientation, all on a single circle of positive radius. The first remark requests removal of both theorems’ separate normalized side-length cutoffs.",
+      "reviewer": "site-review-tBvzOZrXI-_9kbtQww4x5WzgEKj_TJ-xjsxUVbFvYO8",
+      "scope": "The review covers the first remark’s upper-bound extension. The earlier two-sided question supplies context. The second remark asks a separate implication about noncyclic polygons at the regular reference threshold.",
+      "source_statement": "The first remark of Section Five, on Page Fifteen, explicitly asks to remove the side-length assumptions. Theorem Three dot Two on Pages Six and Seven and Theorem Three dot Three on Page Nine state the shared upper bound and equality cases."
+    },
+    "dependencies": "The frozen proposition imports Mathlib for natural and real arithmetic, finite sums and products and square root. The source correspondence relies on the paper’s definitions and the statements of its two conditional theorems.",
+    "domains": "The counts are natural numbers from three onward. Points are real coordinate pairs, and distances, area, perimeter, pseudo-area and ratio are real quantities.",
+    "nonvacuity": "An inscribed regular polygon in either boundary orientation exists at each allowed count. On every admissible polygon each side is strictly shorter than the complementary boundary path, so the perimeter and the pseudo-area are positive.",
+    "preparer": "site-publication-ccbce2bed2309eb101d014f30d5c60e528c85116",
+    "reviewer": "site-review-tBvzOZrXI-_9kbtQww4x5WzgEKj_TJ-xjsxUVbFvYO8",
+    "source_sha256": "50516e87c21aac4ef8600280c01066f2d29b823b8e745297d90daa40564f623b",
+    "target_digest": "154906d01a4c34bfb5eb554a93c70d4cfaceded174160afb14aa9e5b8d073a20"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abd Raouf Chouikha"
+    ],
+    "locator": "Section Five, first remark, printed page fifteen. The side-length theorems being extended are Theorem Three dot Two on pages six and seven and Theorem Three dot Three on page nine. The first remark prints Three dot One for Three dot Two. The definitions are in Section One, pages one and two, including Equation One for the pseudo-area.",
+    "path": "README.md",
+    "prior_credit": "Paul Lévy posed the earlier two-sided problem for cyclic polygons, as credited by Chouikha in the introduction. Chouikha isolates the upper bound in the first remark of Section Five and asks whether the side-length assumptions in the preceding upper-bound theorems can be removed. The equality clause is carried over from those theorems. The triangle and cyclic quadrilateral equalities are the classical Heron and Brahmagupta formulas.",
+    "revision": "ccbce2bed2309eb101d014f30d5c60e528c85116",
+    "sha256": "50516e87c21aac4ef8600280c01066f2d29b823b8e745297d90daa40564f623b"
+  },
+  "source_digest": "50516e87c21aac4ef8600280c01066f2d29b823b8e745297d90daa40564f623b",
+  "sources": {
+    "README.md": {
+      "sha256": "50516e87c21aac4ef8600280c01066f2d29b823b8e745297d90daa40564f623b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → ∀ (v : Fin n → ℝ × ℝ),\n    let next (i : Fin n) : Fin n :=\n      ⟨(i.val + 1) % n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n    let euclideanDistance (p q : ℝ × ℝ) : ℝ :=\n      Real.sqrt ((p.1 - q.1)^2 + (p.2 - q.2)^2)\n    let det (p q : ℝ × ℝ) : ℝ := p.1 * q.2 - p.2 * q.1\n    let edgeDet (i j : Fin n) : ℝ :=\n      det ((v (next i)).1 - (v i).1, (v (next i)).2 - (v i).2)\n          ((v j).1 - (v i).1, (v j).2 - (v i).2)\n    let convexBoundary : Prop :=\n      Function.Injective v ∧\n        ((∀ i j : Fin n, j ≠ i → j ≠ next i → 0 < edgeDet i j) ∨\n         (∀ i j : Fin n, j ≠ i → j ≠ next i → edgeDet i j < 0))\n    let cyclic : Prop :=\n      ∃ (center : ℝ × ℝ) (radius : ℝ),\n        0 < radius ∧ ∀ i : Fin n, euclideanDistance (v i) center = radius\n    let side (i : Fin n) : ℝ := euclideanDistance (v i) (v (next i))\n    let perimeter : ℝ := Finset.univ.sum (fun i : Fin n => side i)\n    let area : ℝ := |Finset.univ.sum (fun i : Fin n => det (v i) (v (next i)))| / 2\n    let pseudoArea : ℝ :=\n      (perimeter^2 / 4) * Real.sqrt\n        (Finset.univ.prod (fun i : Fin n => 1 - 2 * side i / perimeter))\n    let ratio : ℝ := area / pseudoArea\n    convexBoundary → cyclic → (ratio ≤ 1 ∧ (ratio = 1 ↔ (n = 3 ∨ n = 4)))\n",
+    "state": "preparing",
+    "target_digest": "154906d01a4c34bfb5eb554a93c70d4cfaceded174160afb14aa9e5b8d073a20"
+  },
+  "target_id": "proposition"
+}

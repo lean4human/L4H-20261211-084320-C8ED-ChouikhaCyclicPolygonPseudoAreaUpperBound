@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three and four are included. Counts below three and negative integer counts are excluded by the source.",
+      "clause": "polygon-quantification",
+      "conclusion": "The upper bound and equality test apply to every admissible count and every polygon at that count.",
+      "definitions": "A tuple indexed by the finite type of size n records exactly one ordered vertex per index.",
+      "dependencies": "Later implications filter the tuples by boundary convexity and cyclicity while keeping both binders universal.",
+      "hypotheses": "The integer lower bound of three gives exactly the same side counts as the guarded natural-number binder.",
+      "nonvacuity": "A regular polygon inscribed in the unit circle supplies admissible vertex data at every permitted count.",
+      "quantifiers": "The side count is universally quantified, followed by all real plane vertex tuples with that count.",
+      "scope_and_credit": "This is the polygon domain used in Chouikha’s first remark in Section Five through its upper-bound theorems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A line meets a positive radius circle in at most two distinct points. A third vertex on an edge line is therefore excluded already.",
+      "clause": "convex-boundary",
+      "conclusion": "The geometric guard restricts the statement to convex boundary cycles and makes the unsigned shoelace area ordinary area.",
+      "definitions": "The determinant of the edge vector and the vector to the tested vertex gives the oriented side of the edge line.",
+      "dependencies": "The support test uses the modular successor and planar determinant. Its geometric equivalence here also uses the cyclic guard.",
+      "hypotheses": "Injectivity expresses distinct vertices. Strict supporting edges in either orientation express convex boundary order for the common-circle domain.",
+      "nonvacuity": "Inscribed regular polygons in boundary order satisfy the support test. Reversing that order switches the common sign.",
+      "quantifiers": "Each directed edge and each vertex other than its endpoints are tested, with one sign chosen globally.",
+      "scope_and_credit": "Section One defines the polygon class. The target spells out the convex boundary order of the polygons used in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero radius circle would identify all vertices, so the explicit positivity condition only excludes a geometrically inadmissible case.",
+      "clause": "common-circle",
+      "conclusion": "The upper bound and equality classification are asserted on the resulting family of inscribed convex polygons.",
+      "definitions": "The circle is the locus at the given Euclidean distance from the center, with distance defined by the square root of the sum of squared coordinate differences.",
+      "dependencies": "The cyclic guard uses the same Euclidean distance function as the consecutive side lengths.",
+      "hypotheses": "Cyclicity is required alongside convex boundary order. The formulation imposes no location constraint on the center.",
+      "nonvacuity": "Vertices spaced evenly in angle on the unit circle supply a common center at the origin and radius one.",
+      "quantifiers": "One real plane center and one positive real radius are shared by all vertex indices of each admissible tuple.",
+      "scope_and_credit": "Page Two of Section One defines cyclicity by inscription in a circle. This is the hypothesis in the Section Five first remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor modulo the side count includes the last-to-first edge. Absolute value handles either boundary orientation.",
+      "clause": "side-perimeter-area",
+      "conclusion": "The two measurements provide the area numerator and the perimeter factors in the ratio defined by the source.",
+      "definitions": "Perimeter sums distances of consecutive vertices. Ordinary area is half the absolute value of the cyclic determinant sum.",
+      "dependencies": "The edge measurements depend on the modular successor, Euclidean distance and the plane determinant already defined in the target.",
+      "hypotheses": "The shared boundary assumptions give a simple convex polygon, so the shoelace expression computes its ordinary area.",
+      "nonvacuity": "Distinct consecutive vertices have positive side lengths, and an inscribed nondegenerate triangle gives positive area and perimeter.",
+      "quantifiers": "The side definition covers all finite vertex indices, and each sum runs through these indices exactly once.",
+      "scope_and_credit": "Section One on Page Two introduces the area and perimeter for the listed side lengths. The frozen assumptions specify the closing edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the convex cyclic domain all factors are strictly positive, so neither a zero denominator nor a negative radicand enters the proposition.",
+      "clause": "pseudo-area-ratio",
+      "conclusion": "The resulting positive pseudo-area and area quotient are the quantities in the proposed upper bound and equality test.",
+      "definitions": "The square root covers the whole product. Perimeter squared over four is an external multiplier. Ordinary area is divided by pseudo-area.",
+      "dependencies": "The finite product uses the same side function and perimeter as the manuscript. The quotient uses the unsigned area.",
+      "hypotheses": "The geometric assumptions imply positive perimeter and each side strictly shorter than the sum of the remaining sides by the triangle inequality and noncollinearity.",
+      "nonvacuity": "Nondegenerate inscribed triangles have every factor positive, and the classical triangle area formula gives ratio one.",
+      "quantifiers": "There is one factor for every edge, and both the pseudo-area and quotient are computed for each admissible polygon.",
+      "scope_and_credit": "Equation One and the following definition on Page Two give these expressions. The paper credits Lévy with defining the quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every admissible triangle and cyclic quadrilateral is an equality case, including nonregular examples. From five sides onward the proposed bound is strict.",
+      "clause": "unrestricted-bound-and-equality",
+      "conclusion": "The first conjunct is a weak upper bound at one. The second gives equality in exactly the triangle and quadrilateral cases, hence strict inequality at every larger count.",
+      "definitions": "The ratio is ordinary area divided by the positive pseudo-area. The disjunction lists the two exceptional side counts.",
+      "dependencies": "The equivalence uses the side count and the previously defined ratio. The scope is the upper-bound question in the first remark.",
+      "hypotheses": "Only the convex boundary and common circle guard the conclusion. No normalized side-length cutoff or regularity premise survives.",
+      "nonvacuity": "Regular cyclic polygons give objects for every permitted count. Heron and Brahmagupta give the classical equalities at the first two counts.",
+      "quantifiers": "Both conjuncts hold under the same universal quantifiers over side counts and admissible vertex tuples.",
+      "scope_and_credit": "Chouikha asks to remove the side hypotheses on Page Fifteen. The actual upper-bound Theorems Three dot Two and Three dot Three supply the retained equality classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bddd788f54cfeecc626a30d1fa4d9174f9ef138cac7701f8fc318095f0a1830e",
+  "repository": "lean4human/L4H-20261211-084320-C8ED-ChouikhaCyclicPolygonPseudoAreaUpperBound",
+  "reviewer_operation": "site-review-tBvzOZrXI-_9kbtQww4x5WzgEKj_TJ-xjsxUVbFvYO8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first remark explicitly requests removal of side-length restrictions. Theorem Three dot One in that sentence refers to the upper-bound theorem actually numbered Three dot Two, since the printed item Three dot One is a logarithmic lemma and the same numbering slip recurs on Page Eleven. Both relevant theorem statements give the weak bound at one and equality precisely at three or four sides. Section One supplies the polygon domain and all measurements. The six clauses anchor the count and universal vertex domain, convex boundary order, common circle, ordinary measurements, exact pseudo-area quotient, and the unrestricted conjunction to the frozen manuscript and target. The Page Fifteen alternating-side example is partial evidence. Section Four invokes the conditional upper bound in its deductions. The earlier two-sided question and the Page Sixteen cyclicity criterion have separate scopes.",
+  "source_digest": "50516e87c21aac4ef8600280c01066f2d29b823b8e745297d90daa40564f623b",
+  "target_id": "proposition"
+}
