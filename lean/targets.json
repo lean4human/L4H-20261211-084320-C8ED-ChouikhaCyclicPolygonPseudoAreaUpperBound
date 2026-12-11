@@ -24,6 +24,30 @@
           "value": "本题考察仅依赖边长的伪面积能否上界每个共圆凸多边形的面积，并保留原上界定理的等号情形，即三角形和共圆四边形。"
         }
       },
+      "review": {
+        "boundary_cases": "Distinct vertices on a positive-radius circle rule out any three collinear vertices. Triangles and cyclic quadrilaterals are included with equality requested. Larger counts fall under the strict side of the claimed bound.",
+        "correspondence": {
+          "conclusion": "The area-to-pseudo-area quotient is at most one, and it equals one exactly for triangles and cyclic quadrilaterals.",
+          "correspondence": "Integer counts starting at three agree with the guarded natural counts. The strict edge-side criterion is equivalent to convex boundary order for distinct vertices on a circle. The closing edge is included, and the finite sums and product enumerate all sides once.",
+          "definitions": "Section One gives the common circle and convex polygon domain. The target uses cyclic Euclidean side distances, summed perimeter, unsigned shoelace area, the pseudo-area in Equation One and the quotient directly below it.",
+          "hypotheses": "The vertices are distinct and traverse the convex boundary in either orientation, all on a single circle of positive radius. The first remark requests removal of both theorems’ separate normalized side-length cutoffs.",
+          "reviewer": "site-review-tBvzOZrXI-_9kbtQww4x5WzgEKj_TJ-xjsxUVbFvYO8",
+          "scope": "The review covers the first remark’s upper-bound extension. The earlier two-sided question supplies context. The second remark asks a separate implication about noncyclic polygons at the regular reference threshold.",
+          "source_statement": "The first remark of Section Five, on Page Fifteen, explicitly asks to remove the side-length assumptions. Theorem Three dot Two on Pages Six and Seven and Theorem Three dot Three on Page Nine state the shared upper bound and equality cases."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for natural and real arithmetic, finite sums and products and square root. The source correspondence relies on the paper’s definitions and the statements of its two conditional theorems.",
+        "domains": "The counts are natural numbers from three onward. Points are real coordinate pairs, and distances, area, perimeter, pseudo-area and ratio are real quantities.",
+        "evidence": {
+          "audit_sha256": "264808d9bd9cf918673cafafd4ab66b538e7caef793909b66ea6d675b4eb3aaf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bddd788f54cfeecc626a30d1fa4d9174f9ef138cac7701f8fc318095f0a1830e"
+        },
+        "nonvacuity": "An inscribed regular polygon in either boundary orientation exists at each allowed count. On every admissible polygon each side is strictly shorter than the complementary boundary path, so the perimeter and the pseudo-area are positive.",
+        "preparer": "site-publication-ccbce2bed2309eb101d014f30d5c60e528c85116",
+        "reviewer": "site-review-tBvzOZrXI-_9kbtQww4x5WzgEKj_TJ-xjsxUVbFvYO8",
+        "source_sha256": "50516e87c21aac4ef8600280c01066f2d29b823b8e745297d90daa40564f623b",
+        "target_digest": "154906d01a4c34bfb5eb554a93c70d4cfaceded174160afb14aa9e5b8d073a20"
+      },
       "source": {
         "authors": [
           "Abd Raouf Chouikha"
@@ -34,7 +58,7 @@
         "revision": "ccbce2bed2309eb101d014f30d5c60e528c85116",
         "sha256": "50516e87c21aac4ef8600280c01066f2d29b823b8e745297d90daa40564f623b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "154906d01a4c34bfb5eb554a93c70d4cfaceded174160afb14aa9e5b8d073a20"
     }
   }
